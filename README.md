@@ -184,14 +184,16 @@ You can open it in draw.io or any compatible diagram editor.
 
 ```mermaid
 flowchart LR
-    U[User / Analyst] --> W[Next.js Web App\napps/web]
-    W -->|POST /chat\nprofile + question| A[NestJS API\napps/api]
-    A -->|tool call| E[financial-engine\ncalculateNetWorth()\ncalculateMortgagePayment()]
-    A -->|Prisma queries| P[(PostgreSQL\nFinancialProfile)]
-    A -->|OpenAI API call| O[OpenAI Chat Model]
+    U[User / Analyst] --> W[Next.js Web App]
+    W -->|POST /chat| A[NestJS API]
+    A -->|tool call| E[financial-engine]
+    E -->|functions| E1[calculateNetWorth]
+    E -->|functions| E2[calculateMortgagePayment]
+    A -->|Prisma| P[(PostgreSQL)]
+    A -->|OpenAI call| O[OpenAI Chat Model]
     O -->|structured JSON| A
     A -->|response| W
-    W -->|display reasoning + numbers| U
+    W -->|display| U
 ```
 
 ## Production recommendations
