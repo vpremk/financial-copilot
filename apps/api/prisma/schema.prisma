@@ -1,0 +1,20 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model FinancialProfile {
+  id                    String   @id @default(cuid())
+  annualIncome          Float
+  savings               Float
+  retirementBalance     Float
+  mortgageBalance       Float
+  mortgageInterestRate  Float
+  mortgageRemainingYears Int
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
+}

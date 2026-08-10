@@ -1,0 +1,13 @@
+node_modules
+.next
+out
+coverage
+dist
+.env
+.env.local
+apps/api/.env
+apps/api/prisma/dev.db
+.DS_Store
+npm-debug.log*
+
+/generated/prisma
